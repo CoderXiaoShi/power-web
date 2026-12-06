@@ -144,6 +144,7 @@
     setTimeout(function () {
       if (session && !session.gotData) showError('未收到传感器数据，请确认浏览器支持并允许传感器权限');
     }, 3000);
+    if (isDemo()) setTimeout(function () { if (session) stopSession(); }, 21000); // demo 21 秒后自动出结果
   }
 
   function stopSession() {
@@ -220,5 +221,8 @@
   });
 
   renderHistory();
-  if (isDemo()) showError('演示模式：合成数据，20 秒后自动停止');
+  if (isDemo()) {
+    showError('演示模式：合成数据，20 秒后自动停止');
+    setTimeout(startSession, 300); // demo 自动开始，便于无人工干预的端到端验证
+  }
 })();

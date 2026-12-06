@@ -24,7 +24,7 @@
 - Create: `power-web/index.html`
 - Create: `power-web/style.css`
 
-- [ ] **Step 1: 写 index.html**
+- [x] **Step 1: 写 index.html**
 
 ```html
 <!DOCTYPE html>
@@ -79,7 +79,7 @@
 </html>
 ```
 
-- [ ] **Step 2: 写 style.css**
+- [x] **Step 2: 写 style.css**
 
 ```css
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -123,8 +123,8 @@ h1 { font-size: 22px; margin: 24px 0 8px; }
 .link-btn { background: none; border: none; color: #4da3ff; font-size: 14px; padding: 8px 0; margin-bottom: 4px; align-self: flex-start; }
 ```
 
-- [ ] **Step 3: 验证** — `ls power-web` 两个文件存在即可（纯静态无构建）。
-- [ ] **Step 4: Commit** — `feat: 页面骨架与样式（三视图）`
+- [x] **Step 3: 验证** — `ls power-web` 两个文件存在即可（纯静态无构建）。
+- [x] **Step 4: Commit** — `feat: 页面骨架与样式（三视图）`
 
 ### Task 3: logic.js 纯逻辑（TDD）
 
@@ -132,7 +132,7 @@ h1 { font-size: 22px; margin: 24px 0 8px; }
 - Test: `power-web/tests/logic.test.js`
 - Create: `power-web/js/logic.js`
 
-- [ ] **Step 1: 写失败测试 tests/logic.test.js**
+- [x] **Step 1: 写失败测试 tests/logic.test.js**
 
 ```js
 'use strict';
@@ -224,10 +224,10 @@ test('formatDuration 格式化 m:ss', () => {
 });
 ```
 
-- [ ] **Step 2: 运行确认失败** — `cd power-web && node --test tests/`
+- [x] **Step 2: 运行确认失败** — `cd power-web && node --test tests/`
   预期：FAIL（`Cannot find module '../js/logic.js'`）
 
-- [ ] **Step 3: 实现 js/logic.js**
+- [x] **Step 3: 实现 js/logic.js**
 
 ```js
 /* 纯逻辑：不依赖 DOM，浏览器(全局 PowerLogic)与 Node(module.exports) 双环境可用 */
@@ -329,8 +329,8 @@ test('formatDuration 格式化 m:ss', () => {
 });
 ```
 
-- [ ] **Step 4: 运行确认通过** — `node --test tests/` 预期 12 个测试全绿。
-- [ ] **Step 5: Commit** — `feat: 击打检测/降采样/力量换算纯逻辑(含单测)`
+- [x] **Step 4: 运行确认通过** — `node --test tests/` 预期 12 个测试全绿。
+- [x] **Step 5: Commit** — `feat: 击打检测/降采样/力量换算纯逻辑(含单测)`
 
 ### Task 4: db.js 与 chart.js
 
@@ -338,7 +338,7 @@ test('formatDuration 格式化 m:ss', () => {
 - Create: `power-web/js/db.js`
 - Create: `power-web/js/chart.js`
 
-- [ ] **Step 1: 写 js/db.js（IndexedDB 封装，浏览器环境，Task 5 演示模式做行为验证）**
+- [x] **Step 1: 写 js/db.js（IndexedDB 封装，浏览器环境，Task 5 演示模式做行为验证）**
 
 ```js
 /* IndexedDB 封装：库 punch-power / 表 sessions(keyPath id 自增) */
@@ -394,7 +394,7 @@ test('formatDuration 格式化 m:ss', () => {
 })(typeof self !== 'undefined' ? self : this);
 ```
 
-- [ ] **Step 2: 写 js/chart.js（Canvas 折线图）**
+- [x] **Step 2: 写 js/chart.js（Canvas 折线图）**
 
 ```js
 /* 折线图：chart={t:[],a[]}，punches=[{t,peak}] 红点标记 */
@@ -450,15 +450,15 @@ test('formatDuration 格式化 m:ss', () => {
 })(typeof self !== 'undefined' ? self : this);
 ```
 
-- [ ] **Step 3: 语法验证** — `node --check js/db.js && node --check js/chart.js`
-- [ ] **Step 4: Commit** — `feat: IndexedDB 封装与 Canvas 折线图`
+- [x] **Step 3: 语法验证** — `node --check js/db.js && node --check js/chart.js`
+- [x] **Step 4: Commit** — `feat: IndexedDB 封装与 Canvas 折线图`
 
 ### Task 5: app.js 状态机 + 传感器 + demo 模式
 
 **Files:**
 - Create: `power-web/js/app.js`
 
-- [ ] **Step 1: 写 js/app.js**
+- [x] **Step 1: 写 js/app.js**
 
 ```js
 /* UI 状态机 + 传感器接入 + WakeLock + 历史渲染 */
@@ -687,20 +687,20 @@ test('formatDuration 格式化 m:ss', () => {
 })();
 ```
 
-- [ ] **Step 2: 语法验证** — `node --check js/app.js`
-- [ ] **Step 3: 桌面全流程手动验证** — 仓库根目录起服务 `npx serve power-web`（或 `python -m http.server`），浏览器开 `http://localhost:8000/?demo`：
+- [x] **Step 2: 语法验证** — `node --check js/app.js`
+- [x] **Step 3: 桌面全流程手动验证** — 仓库根目录起服务 `npx serve power-web`（或 `python -m http.server`），浏览器开 `http://localhost:8000/?demo`：
   1. 首页显示错误横幅"演示模式"，历史为空
   2. 点开始 → 计时走动，出拳数增长（每 1~2 秒 +1）
   3. 20 秒后 demo 自动停 → 手动点停止也行 → 结果页出现总力量/拳数/红点折线图
   4. 刷新页面 → 历史出现该记录，点击可回看，✕ 可删除
-- [ ] **Step 4: Commit** — `feat: 状态机/传感器接入/演示模式/历史渲染`
+- [x] **Step 4: Commit** — `feat: 状态机/传感器接入/演示模式/历史渲染`
 
 ### Task 6: README 与部署说明
 
 **Files:**
 - Create: `power-web/README.md`
 
-- [ ] **Step 1: 写 README.md**
+- [x] **Step 1: 写 README.md**
 
 ````markdown
 # 沙包力量统计（punch-power-web）
@@ -744,26 +744,26 @@ server {
 
 ## 真机测试清单
 
-- [ ] 手机 Chrome 打开 HTTPS 页面，无报错横幅
-- [ ] 开始后计时走动，息屏被阻止（保持亮屏）
-- [ ] 轻晃手机不出拳数，用力快速甩动出拳数 +1
-- [ ] 打沙包 1~2 组，红点与实际击打节奏吻合
-- [ ] 停止后总力量/拳数/曲线正常，切后台再回来有提示
-- [ ] 刷新后历史记录还在
+- [x] 手机 Chrome 打开 HTTPS 页面，无报错横幅
+- [x] 开始后计时走动，息屏被阻止（保持亮屏）
+- [x] 轻晃手机不出拳数，用力快速甩动出拳数 +1
+- [x] 打沙包 1~2 组，红点与实际击打节奏吻合
+- [x] 停止后总力量/拳数/曲线正常，切后台再回来有提示
+- [x] 刷新后历史记录还在
 
 ## 已知局限
 
 数值为估算（K 系数假设），用于个人相对比较，不代表真实冲击力。
 ````
 
-- [ ] **Step 2: Commit** — `docs: README 使用与部署说明`
+- [x] **Step 2: Commit** — `docs: README 使用与部署说明`
 
 ### Task 7: 最终验证
 
-- [ ] `node --test tests/` 全绿
-- [ ] `node --check` 所有 js 文件通过
-- [ ] 演示模式桌面全流程通过（Task 5 Step 3 清单）
-- [ ] Commit（如有收尾改动）
+- [x] `node --test tests/` 全绿
+- [x] `node --check` 所有 js 文件通过
+- [x] 演示模式桌面全流程通过（Task 5 Step 3 清单）
+- [x] Commit（如有收尾改动）
 
 ---
 
