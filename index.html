@@ -1,11 +1,50 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>沙包力量统计</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    test power web
+<div id="error-banner" class="hidden"></div>
+
+<main id="view-idle">
+  <h1>🥊 沙包力量统计</h1>
+  <p class="tip">把手机固定在沙袋上，点开始后开打。<br>结束后查看震动曲线和力量估算。</p>
+  <button id="btn-start" class="big-btn">开始测量</button>
+  <section id="history">
+    <h2>历史记录</h2>
+    <ul id="history-list"></ul>
+    <p id="history-empty" class="tip">还没有记录</p>
+  </section>
+</main>
+
+<main id="view-measure" class="hidden">
+  <p class="label">本次时长</p>
+  <p id="m-elapsed" class="num">0:00</p>
+  <p class="label">已出拳</p>
+  <p id="m-count" class="num">0</p>
+  <button id="btn-stop" class="big-btn stop">停止</button>
+</main>
+
+<main id="view-result" class="hidden">
+  <button id="btn-back" class="link-btn">← 返回</button>
+  <p class="label">总力量估算</p>
+  <p id="r-total" class="num xl">--</p>
+  <div class="stat-row">
+    <div><p class="label">出拳数</p><p id="r-count" class="num">--</p></div>
+    <div><p class="label">单拳最高</p><p id="r-max" class="num">--</p></div>
+    <div><p class="label">时长</p><p id="r-dur" class="num">--</p></div>
+  </div>
+  <canvas id="chart"></canvas>
+  <p class="tip">曲线为震动强度（m/s²），红点为识别到的出拳。<br>数值为估算，用于相对比较。</p>
+  <button id="btn-again" class="big-btn">再来一组</button>
+</main>
+
+<script src="js/logic.js"></script>
+<script src="js/db.js"></script>
+<script src="js/chart.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
